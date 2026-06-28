@@ -1,9 +1,10 @@
 use macroquad::prelude::*;
 
-#[derive(Clone, Copy)]
-struct Segmento {
-    angulo: f32,
-}
+// #[derive(Clone, Copy)]
+// struct Segmento {
+//     angulo: f32,
+//     cambio: String,
+// }
 
 #[macroquad::main("Animación: Despliegue Interior del Dragón")]
 async fn main() {
@@ -12,6 +13,8 @@ async fn main() {
     // Empezamos con una sola línea horizontal (Orden 0)
     let mut angulos: Vec<f32> = vec![0.0];
     let mut iteracion_actual = 0;
+
+    let mut conteo = 0;
     
     // Variables para la animación de rotación
     let mut animando = false;
@@ -20,17 +23,32 @@ async fn main() {
 
     loop {
         clear_background(BLACK);
-
+if is_key_pressed(KeyCode::Y) {
+            println!("esto me da indigestión");
+        }
         // --- ENTRADA DE USUARIO ---
         if is_key_pressed(KeyCode::Space) && !animando {
             animando = true;
             angulo_rotacion_actual = 0.0;
         }
-
+        
         if is_key_pressed(KeyCode::R) {
             angulos = vec![0.0];
+            println!("{:?}", angulos);
             iteracion_actual = 0;
             animando = false;
+        }
+        if is_key_pressed(KeyCode::T){
+            println!("presionando");
+        }
+        
+        if is_key_pressed(KeyCode::Y) {
+            conteo +=1;
+            if (conteo+1)%3==0 {
+                println!("ganaste")
+            }else{
+                println!("esto me da indigestión");
+            }
         }
 
         // --- ACTUALIZACIÓN DE ANIMACIÓN (RECURSIÓN) ---
@@ -127,6 +145,7 @@ async fn main() {
         // --- INTERFAZ (UI) ---
         draw_text("GENERACIÓN RECURSIVA (DESDE EL PADRE)", 20.0, 30.0, 25.0, WHITE);
         draw_text(&format!("Orden (Iteración): {}", iteracion_actual), 20.0, 60.0, 20.0, GREEN);
+        draw_text(&format!("conteo: {}", conteo), 20.0, 50.0, 20.0, RED);
         
         if animando {
              draw_text(&format!("Abriendo copia: {:.1}° / 90.0°", angulo_rotacion_actual), 20.0, 85.0, 20.0, color_copia);

@@ -21,3 +21,7 @@ path = "src/desdoblar.rs"
 [[bin]]
 name = "sentido_correcto"
 path = "src/sentido_correcto.rs"
+
+[[bin]]
+name = "p1"
+path = "src/practica/practica1.rs"
