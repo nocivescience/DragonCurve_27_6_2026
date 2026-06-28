@@ -17,3 +17,7 @@ path = "src/animada.rs"
 [[bin]]
 name= "desdoblar"
 path = "src/desdoblar.rs"
+
+[[bin]]
+name = "sentido_correcto"
+path = "src/sentido_correcto.rs"
