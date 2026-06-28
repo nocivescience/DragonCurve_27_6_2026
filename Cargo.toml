@@ -5,3 +5,15 @@ edition = "2024"
 
 [dependencies]
 macroquad = "0.4.15"
+
+[[bin]]
+name = "main"
+path = "src/main.rs"
+
+[[bin]]
+name = "animada"
+path = "src/animada.rs"
+
+[[bin]]
+name= "desdoblar"
+path = "src/desdoblar.rs"
